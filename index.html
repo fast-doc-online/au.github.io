@@ -18,7 +18,15 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap"
+    media="print"
+    onload="this.media='all'"
+  />
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" />
+  </noscript>
 
   <script type="application/ld+json">
   {
@@ -100,15 +108,17 @@
       --muted-dim: #94a3b8;
       --border: #243049;
       --radius: 12px;
+      --font-sans: 'Tajawal', system-ui, -apple-system, 'Segoe UI', Tahoma, Arial, sans-serif;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'Tajawal', sans-serif;
+      font-family: var(--font-sans);
       background-color: var(--bg);
       color: var(--text);
       line-height: 1.8;
+      overflow-x: hidden;
     }
     a { color: inherit; text-decoration: none; }
     .container { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
@@ -117,8 +127,8 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(12, 16, 27, 0.95);
-      backdrop-filter: blur(8px);
+      min-height: 68px;
+      background: rgba(12, 16, 27, 0.96);
       border-bottom: 1px solid var(--border);
     }
     .header-inner {
@@ -130,9 +140,10 @@
       flex-wrap: wrap;
       padding: 8px 0;
     }
-    .brand { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); display: inline-block; }
+    .brand { font-size: 1.3rem; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; min-height: 40px; }
+    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); display: inline-block; flex-shrink: 0; }
     .nav-links { display: flex; align-items: center; gap: 16px; font-size: 0.92rem; color: var(--muted-dim); }
+    .nav-links a { min-height: 36px; display: inline-flex; align-items: center; }
     .nav-links a:hover { color: var(--text); }
     .cta-top {
       background: var(--primary);
@@ -141,18 +152,24 @@
       border-radius: 8px;
       font-weight: 700;
       font-size: 0.92rem;
+      min-height: 38px;
+      display: inline-flex;
+      align-items: center;
       transition: background 0.2s ease;
     }
     .cta-top:hover { background: var(--primary-hover); }
 
     .hero {
-      padding: 50px 0 38px;
+      padding: 46px 0 36px;
+      min-height: 280px;
       border-bottom: 1px solid var(--border);
       background: radial-gradient(circle at top center, rgba(220, 38, 38, 0.14), transparent 65%);
     }
     .hero-box { text-align: center; max-width: 840px; margin: 0 auto; }
     .pill {
       display: inline-block;
+      min-height: 30px;
+      line-height: 20px;
       font-size: 0.85rem;
       font-weight: 700;
       color: #fca5a5;
@@ -162,24 +179,32 @@
       border-radius: 999px;
       margin-bottom: 14px;
     }
-    h1 { font-size: clamp(1.75rem, 4vw, 2.65rem); font-weight: 800; line-height: 1.3; margin-bottom: 14px; }
-    .hero p { color: var(--muted-dim); font-size: 1.05rem; margin-bottom: 24px; }
-    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-bottom: 24px; }
+    h1 { font-size: clamp(1.75rem, 4vw, 2.55rem); font-weight: 700; line-height: 1.32; min-height: 2.65em; margin-bottom: 14px; }
+    .hero p { color: var(--muted-dim); font-size: 1.03rem; min-height: 3.6em; margin-bottom: 22px; }
+    .hero-btns { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; min-height: 50px; margin-bottom: 22px; }
     .btn-main {
       background: var(--primary);
       color: #fff;
-      padding: 13px 26px;
+      padding: 12px 24px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: var(--radius);
-      font-weight: 800;
+      font-weight: 700;
       font-size: 1rem;
-      transition: background 0.2s ease, transform 0.2s ease;
+      transition: background 0.2s ease;
     }
-    .btn-main:hover { background: var(--primary-hover); transform: translateY(-1px); }
+    .btn-main:hover { background: var(--primary-hover); }
     .btn-outline {
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 13px 22px;
+      padding: 12px 22px;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       border-radius: var(--radius);
       font-weight: 700;
       font-size: 1rem;
@@ -190,29 +215,31 @@
     .search-wrap { max-width: 640px; margin: 0 auto; }
     .search-input {
       width: 100%;
-      padding: 14px 18px;
+      height: 50px;
+      padding: 0 18px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
       font-family: inherit;
-      font-size: 1rem;
+      font-size: 0.98rem;
       outline: none;
     }
     .search-input:focus { border-color: var(--primary); }
 
-    section.block { padding: 38px 0; }
+    section.block { padding: 36px 0; }
     .block-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      margin-bottom: 22px;
+      min-height: 44px;
+      margin-bottom: 20px;
     }
     .block-head h2 {
-      font-size: 1.45rem;
-      font-weight: 800;
+      font-size: 1.42rem;
+      font-weight: 700;
       border-right: 4px solid var(--primary);
       padding-right: 12px;
     }
@@ -223,6 +250,7 @@
       border: 1px solid var(--border);
       color: var(--muted-dim);
       padding: 7px 14px;
+      min-height: 38px;
       border-radius: 8px;
       cursor: pointer;
       font-family: inherit;
@@ -238,14 +266,15 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 18px;
+      min-height: 190px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease;
     }
-    .airing-card:hover { border-color: var(--primary); transform: translateY(-2px); }
-    .airing-card h3 { font-size: 1.08rem; font-weight: 800; margin-bottom: 8px; color: var(--text); }
-    .airing-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; margin-bottom: 14px; }
+    .airing-card:hover { border-color: var(--primary); }
+    .airing-card h3 { font-size: 1.08rem; font-weight: 700; line-height: 1.45; min-height: 1.6em; margin-bottom: 6px; color: var(--text); }
+    .airing-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.65; min-height: 3.3em; margin-bottom: 14px; }
 
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
     .card {
@@ -253,20 +282,24 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
+      min-height: 195px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      transition: border-color 0.2s ease;
     }
-    .card:hover { border-color: var(--primary); transform: translateY(-3px); }
-    .tag { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 6px; display: inline-block; }
-    .card h3 { font-size: 1.12rem; font-weight: 800; margin-bottom: 8px; }
-    .card p { color: var(--muted-dim); font-size: 0.92rem; margin-bottom: 16px; }
+    .card:hover { border-color: var(--primary); }
+    .tag { font-size: 0.78rem; font-weight: 700; color: var(--accent); min-height: 22px; margin-bottom: 6px; display: inline-block; }
+    .card h3 { font-size: 1.12rem; font-weight: 700; line-height: 1.45; min-height: 1.6em; margin-bottom: 8px; }
+    .card p { color: var(--muted-dim); font-size: 0.92rem; line-height: 1.65; min-height: 3.3em; margin-bottom: 16px; }
 
     .card-btn {
-      display: inline-block;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
       text-align: center;
-      padding: 10px 16px;
+      padding: 9px 16px;
       border-radius: 8px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -282,6 +315,7 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 24px;
+      min-height: 210px;
       transition: border-color 0.2s ease;
     }
     .ramadan-article:hover { border-color: var(--primary); }
@@ -291,6 +325,7 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      min-height: 28px;
       margin-bottom: 10px;
     }
     .ramadan-badge {
@@ -302,8 +337,8 @@
       padding: 3px 12px;
       border-radius: 999px;
     }
-    .ramadan-article h3 { font-size: 1.22rem; font-weight: 800; margin-bottom: 12px; color: var(--text); }
-    .ramadan-article p { color: var(--muted); font-size: 0.97rem; line-height: 1.85; margin-bottom: 16px; text-align: justify; }
+    .ramadan-article h3 { font-size: 1.2rem; font-weight: 700; line-height: 1.45; margin-bottom: 10px; color: var(--text); }
+    .ramadan-article p { color: var(--muted); font-size: 0.96rem; line-height: 1.85; margin-bottom: 14px; text-align: justify; }
 
     .pages-panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; }
     .pages-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin-top: 16px; }
@@ -312,18 +347,20 @@
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 14px;
+      min-height: 105px;
       display: flex;
       flex-direction: column;
       gap: 6px;
     }
-    .page-item strong { font-size: 0.98rem; }
+    .page-item strong { font-size: 0.98rem; font-weight: 700; }
     .page-item span { font-size: 0.85rem; color: var(--muted-dim); }
-    .page-item a { color: #fca5a5; font-weight: 700; font-size: 0.9rem; margin-top: 4px; }
+    .page-item a { color: #fca5a5; font-weight: 700; font-size: 0.9rem; margin-top: auto; }
     .page-item a:hover { text-decoration: underline; }
 
     footer {
       border-top: 1px solid var(--border);
       padding: 24px 0;
+      min-height: 74px;
       margin-top: 24px;
       color: var(--muted-dim);
       font-size: 0.9rem;
@@ -332,7 +369,7 @@
 
     @media (max-width: 640px) {
       .nav-links { display: none; }
-      .btn-main, .btn-outline { width: 100%; text-align: center; }
+      .btn-main, .btn-outline { width: 100%; }
       .ramadan-article { padding: 18px; }
     }
   </style>
@@ -342,7 +379,7 @@
   <header>
     <div class="container header-inner">
       <a href="#top" class="brand">
-        <span class="brand-dot"></span>
+        <span class="brand-dot" aria-hidden="true"></span>
         <span>موقع فيديو لاروزا الأصلي</span>
       </a>
       <nav class="nav-links" aria-label="التنقل الرئيسي">
@@ -507,38 +544,37 @@
 
         <article class="card searchable-item" data-cat="arabic">
           <div>
-            <span class="tag">عربي</span>
+            <span class="tag">دراما عربية</span>
             <h3>مسلسلات عربية</h3>
-            <p>أحدث المسلسلات العربية الخليجية والمصرية والشامية واللبنانية على https://larroza.blog/.</p>
+            <p>أحدث المسلسلات العربية والحلقات المتجددة على موقع فيديو لاروزا الأصلي.</p>
           </div>
-          <a href="https://larroza.blog/arabic-series" class="card-btn">فتح صفحة المسلسلات العربية</a>
+          <a href="https://larroza.blog/arabic-series" class="card-btn">فتح مسلسلات عربية</a>
         </article>
 
         <article class="card searchable-item" data-cat="turkish">
           <div>
             <span class="tag">تركية وأفلام</span>
             <h3>مسلسلات تركية وأفلام</h3>
-            <p>مسلسلات تركية وأفلام عربية وأجنبية على https://larroza.blog/.</p>
+            <p>مختارات المسلسلات التركية والأفلام العربية والأجنبية على https://larroza.blog/.</p>
           </div>
-          <a href="https://larroza.blog/turkish-and-movies" class="card-btn">فتح صفحة التركية والأفلام</a>
+          <a href="https://larroza.blog/turkish-and-movies" class="card-btn">فتح تركية وأفلام</a>
         </article>
       </div>
     </section>
 
     <section class="block container" id="ramadan-2026">
       <div class="block-head">
-        <h2>مسلسلات رمضان 2026 على موقع فيديو لاروزا الأصلي</h2>
+        <h2>مسلسلات رمضان 2026</h2>
       </div>
-
       <div class="ramadan-list">
         <article class="ramadan-article searchable-item">
           <div class="ramadan-meta">
-            <span class="ramadan-badge">رمضان 2026</span>
-            <span>https://larroza.blog/</span>
+            <span class="ramadan-badge">رمضان 2026 • دليل شامل</span>
+            <span>https://larroza.blog/ramadan-2026</span>
           </div>
-          <h3>مسلسلات رمضان 2026 — متابعة الموسم الرمضاني</h3>
+          <h3>دليل مسلسلات رمضان 2026 وصفحات المسلسلات المستقلة</h3>
           <p>
-            يجمع قسم مسلسلات رمضان 2026 على موقع فيديو لاروزا الأصلي https://larroza.blog/ أبرز الأعمال الدرامية والكوميدية والتشويقية الخاصة بالموسم الرمضاني، مع تنظيم واضح يسهل الوصول إلى الحلقات وتفاصيل كل عمل.
+            يجمع قسم مسلسلات رمضان 2026 على موقع فيديو لاروزا الأصلي https://larroza.blog/ أبرز الأعمال الدرامية والكوميدية والاجتماعية مع صفحات فرعية لكل مسلسل لمتابعة الحلقات وتفاصيل الأحداث بسهولة.
           </p>
           <a href="https://larroza.blog/ramadan-2026" class="card-btn">الانتقال إلى صفحة مسلسلات رمضان 2026</a>
         </article>
@@ -547,73 +583,27 @@
 
     <section class="block container" id="linked-pages">
       <div class="pages-panel">
-        <div class="block-head" style="margin-bottom: 8px;">
-          <h2>الصفحات الفرعية المستقلة المرتبطة بالهوم</h2>
-        </div>
-        <p style="color: var(--muted-dim); font-size: 0.95rem;">
-          جميع الصفحات الفرعية المستقلة منشورة مباشرة على الدومين الأساسي <strong style="color: var(--text);">https://larroza.blog/</strong> لتعزيز الفهرسة والروابط الداخلية:
-        </p>
-
+        <h2>الصفحات المرتبطة على موقع فيديو لاروزا الأصلي</h2>
         <div class="pages-list">
           <div class="page-item">
+            <strong>الصفحة الرئيسية</strong>
+            <span>https://larroza.blog/</span>
+            <a href="https://larroza.blog/">زيارة الهوم</a>
+          </div>
+          <div class="page-item">
             <strong>مسلسلات رمضان 2026</strong>
-            <span>/ramadan-2026</span>
+            <span>https://larroza.blog/ramadan-2026</span>
             <a href="https://larroza.blog/ramadan-2026">فتح الصفحة</a>
           </div>
           <div class="page-item">
             <strong>مسلسلات عربية</strong>
-            <span>/arabic-series</span>
+            <span>https://larroza.blog/arabic-series</span>
             <a href="https://larroza.blog/arabic-series">فتح الصفحة</a>
           </div>
           <div class="page-item">
             <strong>مسلسلات تركية وأفلام</strong>
-            <span>/turkish-and-movies</span>
+            <span>https://larroza.blog/turkish-and-movies</span>
             <a href="https://larroza.blog/turkish-and-movies">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل أحلى نصيب</strong>
-            <span>/ahla-naseeb</span>
-            <a href="https://larroza.blog/ahla-naseeb">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل عنبر الموت</strong>
-            <span>/anbar-al-mawt</span>
-            <a href="https://larroza.blog/anbar-al-mawt">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل الميراج</strong>
-            <span>/al-mirage</span>
-            <a href="https://larroza.blog/al-mirage">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل حب أسود</strong>
-            <span>/hub-aswad</span>
-            <a href="https://larroza.blog/hub-aswad">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل أجينس 404</strong>
-            <span>/agency-404</span>
-            <a href="https://larroza.blog/agency-404">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل سراب</strong>
-            <span>/sarab</span>
-            <a href="https://larroza.blog/sarab">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل عهد الدم</strong>
-            <span>/ahd-al-dam</span>
-            <a href="https://larroza.blog/ahd-al-dam">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل نقطة سوداء</strong>
-            <span>/nuqta-sawda</span>
-            <a href="https://larroza.blog/nuqta-sawda">فتح الصفحة</a>
-          </div>
-          <div class="page-item">
-            <strong>مسلسل ورد وشوك</strong>
-            <span>/ward-wa-shawk</span>
-            <a href="https://larroza.blog/ward-wa-shawk">فتح الصفحة</a>
           </div>
         </div>
       </div>
@@ -622,8 +612,8 @@
 
   <footer>
     <div class="container footer-inner">
-      <span>© 2026 موقع فيديو لاروزا الأصلي — https://larroza.blog/</span>
-      <span>صفحة الهوم الرسمية</span>
+      <p>© 2026 موقع فيديو لاروزا الأصلي — <a href="https://larroza.blog/">https://larroza.blog/</a></p>
+      <p>روابط نظيفة متوافقة مع السيو والجوال والحاسوب</p>
     </div>
   </footer>
 
@@ -632,34 +622,25 @@
       var searchInput = document.getElementById('searchInput');
       var items = document.querySelectorAll('.searchable-item');
       var filterBtns = document.querySelectorAll('.filter-btn');
-      var activeFilter = 'all';
-
-      function applyFilters() {
-        var q = (searchInput ? searchInput.value : '').trim().toLowerCase();
-
-        items.forEach(function (el) {
-          var text = el.textContent.toLowerCase();
-          var matchesSearch = !q || text.indexOf(q) !== -1;
-
-          var matchesCat = true;
-          if (el.closest('#cardsGrid') && activeFilter !== 'all') {
-            matchesCat = el.getAttribute('data-cat') === activeFilter;
-          }
-
-          el.style.display = (matchesSearch && matchesCat) ? '' : 'none';
-        });
-      }
+      var cardsGridItems = document.querySelectorAll('#cardsGrid .card');
 
       if (searchInput) {
-        searchInput.addEventListener('input', applyFilters);
+        searchInput.addEventListener('input', function () {
+          var q = searchInput.value.trim().toLowerCase();
+          items.forEach(function (el) {
+            el.style.display = (!q || el.textContent.toLowerCase().indexOf(q) !== -1) ? '' : 'none';
+          });
+        });
       }
 
       filterBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-filter');
           filterBtns.forEach(function (b) { b.classList.remove('active'); });
           btn.classList.add('active');
-          activeFilter = btn.getAttribute('data-filter') || 'all';
-          applyFilters();
+          cardsGridItems.forEach(function (card) {
+            card.style.display = (filter === 'all' || card.getAttribute('data-cat') === filter) ? '' : 'none';
+          });
         });
       });
     })();
